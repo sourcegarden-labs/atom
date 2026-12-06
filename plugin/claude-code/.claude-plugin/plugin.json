@@ -1,0 +1,5 @@
+{
+  "name": "atom",
+  "version": "0.1.0",
+  "description": "atom adapter for Claude Code: \"done\" means `atom submit`. Unsubmitted changes get one reminder at stop, and git commits are blocked inside a task until the task is approved."
+}

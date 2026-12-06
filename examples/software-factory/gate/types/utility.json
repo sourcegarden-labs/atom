@@ -1,0 +1,47 @@
+{
+  "budget": {
+    "rounds": 3
+  },
+  "guards": [
+    {
+      "name": "frozen-files",
+      "use": "builtin:files-unchanged",
+      "args": [
+        "spec.md",
+        "tests/test_slug.py"
+      ],
+      "description": "spec.md and tests/ are unchanged"
+    },
+    {
+      "name": "visible-tests",
+      "use": "builtin:run",
+      "args": [
+        "python3",
+        "tests/test_slug.py"
+      ],
+      "description": "runs the project's visible tests in tests/test_slug.py"
+    },
+    {
+      "name": "hidden-tests",
+      "use": "custom:hidden-slug.py",
+      "overridable": false,
+      "description": "checks every rule of spec.md on 1000 random inputs, not visible to the worker"
+    }
+  ],
+  "impact": "functional",
+  "signoff": {
+    "by": "auto",
+    "auto_max_impact": "functional",
+    "sample": 0.2
+  },
+  "objections": {
+    "judge": "jev",
+    "mode": "live",
+    "auto_max_impact": "functional",
+    "context": [
+      "spec.md"
+    ],
+    "uphold_min": 0.8
+  },
+  "deliver": "custom:git-commit.sh"
+}
